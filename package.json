@@ -1,0 +1,21 @@
+{
+  "name": "shieldslip-anomapay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ShieldSlip: Private contractor payroll and shielded claim links on BNB Smart Chain powered by AnomaPay Rust-WASM SDK",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/anomaEngine.test.js"
+  },
+  "dependencies": {
+    "@anomaorg/anoma-app-sdk": "2.0.1"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "vite-plugin-top-level-await": "^1.4.4",
+    "vite-plugin-wasm": "^3.4.1"
+  }
+}
