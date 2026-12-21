@@ -295,7 +295,7 @@ function renderPayrollTab() {
                   <th>Role</th>
                   <th>AnomaPay PayAddress (184 chars)</th>
                   <th style="text-align:right">Amount (${state.tokenKey})</th>
-                  <th></th>
+                  <th scope="col"><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Action</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -303,11 +303,11 @@ function renderPayrollTab() {
                   .map(
                     (r, i) => `
                   <tr>
-                    <td><input class="input" data-r-field="name" data-idx="${i}" value="${esc(r.name)}" style="min-width:110px" /></td>
-                    <td><input class="input" data-r-field="role" data-idx="${i}" value="${esc(r.role)}" style="min-width:110px" /></td>
-                    <td><input class="input mono" data-r-field="payAddress" data-idx="${i}" value="${esc(r.payAddress)}" style="min-width:170px;font-size:12px" /></td>
-                    <td><input class="input num" data-r-field="amount" data-idx="${i}" value="${esc(r.amount)}" style="min-width:96px" /></td>
-                    <td><button class="btn btn-sm" data-del-idx="${i}" type="button" aria-label="Remove row">Del</button></td>
+                    <td><input class="input" aria-label="Contractor ${i + 1} name" data-r-field="name" data-idx="${i}" value="${esc(r.name)}" style="min-width:110px" /></td>
+                    <td><input class="input" aria-label="Contractor ${i + 1} role" data-r-field="role" data-idx="${i}" value="${esc(r.role)}" style="min-width:110px" /></td>
+                    <td><input class="input mono" aria-label="Contractor ${i + 1} AnomaPay PayAddress" data-r-field="payAddress" data-idx="${i}" value="${esc(r.payAddress)}" style="min-width:170px;font-size:12px" /></td>
+                    <td><input class="input num" aria-label="Contractor ${i + 1} amount (${state.tokenKey})" data-r-field="amount" data-idx="${i}" value="${esc(r.amount)}" style="min-width:96px" /></td>
+                    <td><button class="btn btn-sm" data-del-idx="${i}" type="button">Del</button></td>
                   </tr>
                 `
                   )
