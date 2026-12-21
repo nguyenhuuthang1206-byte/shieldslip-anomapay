@@ -1,4 +1,8 @@
 node_modules/
+artifacts/
+.env
+.env.*
 .DS_Store
 *.log
 video/
+ho_so_manifest.json

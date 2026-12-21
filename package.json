@@ -8,12 +8,18 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test tests/anomaEngine.test.js"
+    "compile": "node scripts/compile-anchor.mjs",
+    "estimate:gas": "node scripts/estimate-gas.mjs",
+    "deploy:testnet": "node scripts/deploy-bsc-testnet.mjs",
+    "e2e:testnet": "node scripts/e2e-bsc-testnet.mjs",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "@anomaorg/anoma-app-sdk": "2.0.1"
   },
   "devDependencies": {
+    "ethers": "^6.13.5",
+    "solc": "^0.8.24",
     "vite": "^6.0.0",
     "vite-plugin-top-level-await": "^1.4.4",
     "vite-plugin-wasm": "^3.4.1"

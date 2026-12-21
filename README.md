@@ -52,10 +52,17 @@ npm run build   # Builds static production bundle into docs/
 - Ephemeral `#claim=` link generation and deterministic `PayAddress` recovery
 - Live BNB Smart Chain Mainnet RPC verification (`chainId: 56`, live block height, Permit2/USDT/USDC/WBNB bytecode > 0)
 
-## Scope & Trade-offs
+## Real vs. Simulated Scope & Threat Model
 
-- **Local Rust-WASM cryptography:** All key derivation, resource commitments, action trees, and pay-slip encryption execute locally with zero telemetry and zero backend storage.
-- **Proving backend boundary:** Submitting proofs to Heliax's hosted AnomaPay prover requires partner backend credentials; ShieldSlip produces the complete, spec-compliant ARM `ActionTree` roots, `authorizeActions()` signatures, and BSC Permit2 EIP-712 witness payloads ready for submission or local proving.
+See [THREAT_MODEL.md](THREAT_MODEL.md) for privacy boundaries, `#claim=` URL-fragment isolation, and on-chain claim revocation.
+
+| Component | Status | Verification |
+| --- | --- | --- |
+| `@anomaorg/anoma-app-sdk@2.0.1` Rust-WASM (`UserKeyring`, `ActionTree`, `commitment`, `nullifier`, `authorizeActions`, AES-GCM `encryptJson`) | **Real SDK (local WASM)** | `tests/anomaEngine.test.js` |
+| Live BSC Mainnet (`chainId 56`) Permit2 / USDT / USDC / WBNB bytecode verifier | **Live RPC** | `eth_getCode` in `tests/anomaEngine.test.js` |
+| `contracts/ShieldSlipReceiptAnchor.sol` (ARM `ActionTree` root anchor & claim revocation) | **Compiled & ABI-tested** (`solc 0.8.24`, 0 warnings) | `npm run compile`, `npm run estimate:gas`, `tests/anchorContract.test.js` |
+| BSC Testnet (`chainId 97`) anchor deployment & E2E tx | **Script-ready** (awaiting testnet `tBNB`) | `npm run deploy:testnet` & `npm run e2e:testnet` |
+| Heliax hosted AnomaPay prover submission | **External partner boundary** | Produces spec-compliant ARM roots & Permit2 witness payloads ready for submission |
 
 ## License
 
