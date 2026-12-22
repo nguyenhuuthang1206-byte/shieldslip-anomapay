@@ -223,6 +223,11 @@ function renderHero() {
           <div class="kpi-meta mono">0x0000...78BA3 (eth_getCode)</div>
         </div>
         <div class="kpi-cell">
+          <div class="kpi-label">BSC Testnet Anchor (97)</div>
+          <div class="kpi-value"><a href="https://testnet.bscscan.com/address/0xc158EAA9281756B164737549d4112CFD307D574c" target="_blank" rel="noreferrer" style="color:inherit;text-decoration:underline">0xc158...574c</a></div>
+          <div class="kpi-meta"><a href="https://repo.sourcify.dev/97/0xc158EAA9281756B164737549d4112CFD307D574c" target="_blank" rel="noreferrer">Sourcify exact_match</a> · E2E live</div>
+        </div>
+        <div class="kpi-cell">
           <div class="kpi-label">Active Shielded Batch</div>
           <div class="kpi-value">${totalOut}</div>
           <div class="kpi-meta">${state.payrollBatch?.recipientCount || 0} slips · 0 plaintext amounts</div>
@@ -650,6 +655,14 @@ function renderLiveTab() {
             bsc?.ok
               ? `
             <div class="kv-list" style="margin-bottom:12px">
+              <div class="kv-item">
+                <div class="kv-head"><span class="kv-k">BSC Testnet Anchor (Chain #97)</span><span class="badge badge-ok">Sourcify Verified</span></div>
+                <div class="kv-v mono" style="font-size:12px">
+                  <a href="https://testnet.bscscan.com/address/0xc158EAA9281756B164737549d4112CFD307D574c" target="_blank" rel="noreferrer">0xc158EAA9281756B164737549d4112CFD307D574c</a> ·
+                  <a href="https://testnet.bscscan.com/tx/0xa8816acbf0c281b9cea38c0a72e221e6cc72aeba59173d43f35077b013f511dd" target="_blank" rel="noreferrer">Anchor Tx</a> ·
+                  <a href="https://testnet.bscscan.com/tx/0xafccfa1312142bbe948a26fedec0c3281b3b7444db94770ec4048c82d8370efa" target="_blank" rel="noreferrer">Revoke Tx</a>
+                </div>
+              </div>
               <div class="kv-item">
                 <div class="kv-head"><span class="kv-k">Connected RPC</span><span class="badge badge-ok">200 OK</span></div>
                 <div class="kv-v">${esc(bsc.rpcUrl)}</div>

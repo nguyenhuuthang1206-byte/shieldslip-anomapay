@@ -4,7 +4,7 @@ ShieldSlip is a client-side privacy workbench for remote teams, DAOs, and freela
 
 - **Live App:** https://nguyenhuuthang1206-byte.github.io/shieldslip-anomapay/
 - **Hackathon:** BNB Privacy Hackathon — AnomaPay Track (*Onchain Privacy Made Easy*)
-- **Network:** BNB Smart Chain Mainnet (`chainId: 56`)
+- **Network:** BNB Smart Chain Mainnet (`chainId: 56`) + BSC Testnet (`chainId: 97`) verified anchor [`0xc158EAA9281756B164737549d4112CFD307D574c`](https://testnet.bscscan.com/address/0xc158EAA9281756B164737549d4112CFD307D574c) ([Sourcify Exact Match](https://repo.sourcify.dev/97/0xc158EAA9281756B164737549d4112CFD307D574c))
 
 ## Why This Exists
 
@@ -60,8 +60,8 @@ See [THREAT_MODEL.md](THREAT_MODEL.md) for privacy boundaries, `#claim=` URL-fra
 | --- | --- | --- |
 | `@anomaorg/anoma-app-sdk@2.0.1` Rust-WASM (`UserKeyring`, `ActionTree`, `commitment`, `nullifier`, `authorizeActions`, AES-GCM `encryptJson`) | **Real SDK (local WASM)** | `tests/anomaEngine.test.js` |
 | Live BSC Mainnet (`chainId 56`) Permit2 / USDT / USDC / WBNB bytecode verifier | **Live RPC** | `eth_getCode` in `tests/anomaEngine.test.js` |
-| `contracts/ShieldSlipReceiptAnchor.sol` (ARM `ActionTree` root anchor & claim revocation) | **Compiled & ABI-tested** (`solc 0.8.24`, 0 warnings) | `npm run compile`, `npm run estimate:gas`, `tests/anchorContract.test.js` |
-| BSC Testnet (`chainId 97`) anchor deployment & E2E tx | **Script-ready** (awaiting testnet `tBNB`) | `npm run deploy:testnet` & `npm run e2e:testnet` |
+| `contracts/ShieldSlipReceiptAnchor.sol` (ARM `ActionTree` root anchor & claim revocation) | **Live & Verified on BSC Testnet** (`solc 0.8.24`, `exact_match` on Sourcify) | [`0xc158EAA9...574c`](https://testnet.bscscan.com/address/0xc158EAA9281756B164737549d4112CFD307D574c) ([Deploy Tx](https://testnet.bscscan.com/tx/0x463783c5c37ce1d3a387cb8f2c80a8653ce46ae25e5ef0e7340999f903e2f1c3), Block `#149,881,327`, [`deployments/bsc-testnet.json`](deployments/bsc-testnet.json)) |
+| BSC Testnet (`chainId 97`) E2E flow (`anchorPayrollBatch`, `verifyActionTreeRoot`, `revokeClaimLink`, 2 negative checks) | **Live On-Chain** | [Anchor Tx](https://testnet.bscscan.com/tx/0xa8816acbf0c281b9cea38c0a72e221e6cc72aeba59173d43f35077b013f511dd) (Block `#149,881,341`), [Revoke Claim Tx](https://testnet.bscscan.com/tx/0xafccfa1312142bbe948a26fedec0c3281b3b7444db94770ec4048c82d8370efa) |
 | Heliax hosted AnomaPay prover submission | **External partner boundary** | Produces spec-compliant ARM roots & Permit2 witness payloads ready for submission |
 
 ## License
