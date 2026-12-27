@@ -3,6 +3,8 @@
 ShieldSlip is a client-side privacy workbench for remote teams, DAOs, and freelancers paying contributors on BNB Smart Chain (Chain ID 56). It compiles real Anoma Resource Machine (ARM) shielded commitments, `ActionTree` roots, Permit2 witness payloads, and AES-GCM encrypted pay slips directly in the browser using `@anomaorg/anoma-app-sdk@2.0.1` (Rust-WASM).
 
 - **Live App:** https://nguyenhuuthang1206-byte.github.io/shieldslip-anomapay/
+- **Demo Video (1080p):** https://youtu.be/U6uf1MYjJb0
+- **HackQuest Submission:** https://www.hackquest.io/projects/ShieldSlip
 - **Hackathon:** BNB Privacy Hackathon — AnomaPay Track (*Onchain Privacy Made Easy*)
 - **Network:** BNB Smart Chain Mainnet (`chainId: 56`) + BSC Testnet (`chainId: 97`) verified anchor [`0xc158EAA9281756B164737549d4112CFD307D574c`](https://testnet.bscscan.com/address/0xc158EAA9281756B164737549d4112CFD307D574c) ([Sourcify Exact Match](https://repo.sourcify.dev/97/0xc158EAA9281756B164737549d4112CFD307D574c))
 
